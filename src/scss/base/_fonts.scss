@@ -1,0 +1,19 @@
+// Lokal eingebundene Google Fonts (nur Latin-Subset)
+
+@mixin font($family, $file, $weight: 400) {
+  @font-face {
+    font-family: $family;
+    src: url('../assets/fonts/#{$file}') format('woff2');
+    font-weight: $weight;
+    font-style: normal;
+    font-display: swap;
+  }
+}
+
+@include font('Almarai', 'almarai-400-latin.woff2', 400);
+@include font('Almarai', 'almarai-700-latin.woff2', 700);
+@include font('Red Rose', 'red-rose-latin.woff2', 300 700); // variable Font
+@include font('Orbitron', 'orbitron-700-latin.woff2', 700); // Gaming
+@include font('Figtree', 'figtree-700-latin.woff2', 700); // DA Projects
+@include font('Klee One', 'klee-one-600-latin.woff2', 600); // Foods
+@include font('Delius Unicase', 'delius-unicase-700-latin.woff2', 700); // Foods
