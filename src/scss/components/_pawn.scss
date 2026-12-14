@@ -1,0 +1,19 @@
+@use '../abstracts' as *;
+
+// Spielfigur als Icon in der Farbe des Spielers
+.pawn {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  @include icon-mask;
+  mask-image: url('../assets/icons/chess-pawn.svg');
+}
+
+.pawn--blue {
+  color: var(--player-blue);
+}
+
+.pawn--orange {
+  color: var(--player-orange);
+}
