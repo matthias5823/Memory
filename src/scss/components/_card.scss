@@ -1,0 +1,75 @@
+@use '../abstracts' as *;
+
+// Karte mit Rück- und Vorderseite, die sich per 3D-Drehung umdreht
+.card {
+  width: var(--card-size);
+  aspect-ratio: var(--card-aspect);
+  padding: 0;
+  border: none;
+  background: none;
+  perspective: 800px;
+}
+
+.card__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform $transition-flip;
+}
+
+.card--flipped .card__inner {
+  transform: rotateY(180deg);
+}
+
+.card__face {
+  position: absolute;
+  inset: 0;
+  @include flex-center;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  box-shadow: 4px 4px 3px rgba(0, 0, 0, 0.2);
+  backface-visibility: hidden;
+}
+
+// Rückseite: Theme-Farbe mit Logo (20 % Deckkraft wie in Figma)
+.card__face--back {
+  background: var(--card-back);
+
+  &::before {
+    content: '';
+    width: 50%;
+    height: 40%;
+    background: url('../assets/img/cards/shared/card-back-logo.png') center / contain no-repeat;
+    opacity: 0.2;
+  }
+}
+
+.card__face--front {
+  padding: var(--card-image-padding);
+  background: var(--card-front);
+  transform: rotateY(180deg);
+}
+
+.card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+// Platzhalter, solange das Kartenbild noch fehlt
+.card__placeholder {
+  font-family: var(--game-font);
+  font-size: 2rem;
+  font-weight: $font-weight-bold;
+  color: var(--accent);
+}
+
+.card:hover:not(.card--flipped) .card__inner {
+  transform: scale(1.04);
+}
+
+.card--matched {
+  cursor: default;
+}
