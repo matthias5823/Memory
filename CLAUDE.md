@@ -68,8 +68,10 @@ Memory-Spiel (Developer Akademie, Modul 14) mit TypeScript und SCSS.
 ## Offene Punkte
 
 - Kartenbilder fehlen noch und werden vom Nutzer aus Figma exportiert:
-  Code vibes 12, 13, 14, 18; Gaming 2-18; DA Projects 2-18.
-  Benennung: `<theme>-<nr>.png` in `src/assets/img/cards/<theme>/`.
+  Gaming 2-18; DA Projects 2-18 (Code vibes ist vollständig).
+  Benennung: `<theme>-<nr>.svg` (oder `.png`) in `src/assets/img/cards/<theme>/`.
+  Eine eigene Rückseite (`<theme>-back.svg`) wird über `--card-back` im Theme
+  gesetzt, dazu `--card-back-logo-display: none` (siehe Code vibes).
 - Foods-Bilder sind nur Motive (transparent), die anderen Themes sind
   komplette aufgedeckte Karten. Beim Bau der Karten-Komponente berücksichtigen.
 - Theme-Farben stammen aus den Settings-Vorschauen; mit den Game-Frames in
