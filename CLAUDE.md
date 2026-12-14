@@ -68,7 +68,9 @@ Memory-Spiel (Developer Akademie, Modul 14) mit TypeScript und SCSS.
 ## Offene Punkte
 
 - Kartenbilder fehlen noch und werden vom Nutzer aus Figma exportiert:
-  Gaming 2-18; DA Projects 2-18 (Code vibes ist vollständig).
+  DA Projects 2-18 (Code vibes und Gaming sind vollständig).
+  Gaming-SVGs kamen aus Figma mit Schatten und Rand (129x144); sie wurden auf
+  `viewBox="6 6 105 120"` zugeschnitten, den Schatten liefert das CSS.
   Benennung: `<theme>-<nr>.svg` (oder `.png`) in `src/assets/img/cards/<theme>/`.
   Eine eigene Rückseite (`<theme>-back.svg`) wird über `--card-back` im Theme
   gesetzt, dazu `--card-back-logo-display: none` (siehe Code vibes).
