@@ -1,0 +1,104 @@
+@use '../abstracts' as *;
+
+// Gelber Haupt-Button der Startseite ("Play")
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-l;
+  padding: $space-xl;
+  border: none;
+  font-family: $font-headline;
+  font-size: $fs-button-primary;
+  font-weight: $font-weight-bold;
+  color: $color-primary-dark;
+  background-color: $color-secondary-yellow;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.button-primary__icon {
+  width: 44px;
+  height: 32px;
+}
+
+.button-primary__arrow {
+  width: 33px;
+}
+
+// Kleiner gelber Button ("Start" auf der Settings-Seite)
+.button-small {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  padding: 14px $space-l;
+  border: none;
+  font-family: $font-headline;
+  font-size: $fs-body;
+  font-weight: $font-weight-bold;
+  color: $color-primary-dark;
+  background-color: $color-secondary-yellow;
+  transition: transform 0.2s ease;
+
+  &:hover:not(:disabled) {
+    transform: scale(1.05);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+}
+
+.button-small__icon {
+  width: 24px;
+  height: 24px;
+}
+
+// "Exit game" im Spielfeld-Header, Farben kommen aus dem Theme
+.button-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: $space-m $space-xl;
+  border: 1px solid var(--exit-border);
+  border-radius: var(--card-radius);
+  font-family: var(--exit-font, var(--game-font));
+  font-size: $fs-h2;
+  font-weight: $font-weight-bold;
+  color: var(--exit-text);
+  background: var(--exit-bg);
+  transition: filter 0.2s ease;
+
+  &:hover {
+    filter: brightness(1.2);
+  }
+}
+
+.button-exit__icon {
+  width: 30px;
+  height: 30px;
+  @include icon-mask;
+  mask-image: url('../assets/icons/exit.svg');
+}
+
+// Button in Pop-ups und auf der Ergebnis-Seite
+.button-popup {
+  padding: $space-s $space-xl;
+  border: 2px solid var(--accent);
+  border-radius: var(--card-radius);
+  font-family: var(--exit-font, var(--game-font));
+  font-size: $fs-body;
+  font-weight: $font-weight-bold;
+  color: var(--game-text);
+  background: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    color: $color-white;
+    background-color: var(--accent);
+  }
+}
