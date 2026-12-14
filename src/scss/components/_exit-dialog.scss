@@ -1,0 +1,53 @@
+@use '../abstracts' as *;
+
+.exit-dialog {
+  margin: auto;
+  padding: $space-xxl;
+  border: none;
+  border-radius: var(--card-radius);
+  font-family: var(--game-font);
+  color: $color-primary-dark;
+  background-color: $color-white;
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+}
+
+.exit-dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xl;
+  text-align: center;
+}
+
+.exit-dialog__question {
+  font-size: $fs-h2;
+  font-weight: $font-weight-bold;
+}
+
+.exit-dialog__actions {
+  display: flex;
+  justify-content: center;
+  gap: $space-m;
+}
+
+.exit-dialog__button {
+  padding: $space-s $space-xl;
+  border: 2px solid var(--accent);
+  border-radius: var(--card-radius);
+  font-family: var(--exit-font, var(--game-font));
+  font-size: $fs-body;
+  font-weight: $font-weight-bold;
+  color: $color-white;
+  background-color: var(--accent);
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
+
+.exit-dialog__button--secondary {
+  color: var(--accent);
+  background-color: transparent;
+}
