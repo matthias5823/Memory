@@ -1,0 +1,80 @@
+// Theme-Farben als CSS Custom Properties.
+// Nutzung: <body data-theme="code-vibes"> usw.
+// Kartenbilder von code-vibes, gaming und da-projects sind komplette Karten,
+// foods-Bilder nur Motive (deshalb --card-image-padding).
+// Quelle: "Theme Visual" der Settings-Seiten in Figma. Vor dem Bau des
+// Spielfelds mit den Game-Frames (z. B. "Code vibes theme_16") abgleichen.
+
+[data-theme='code-vibes'] {
+  --game-bg: #303131;
+  --game-text: #ffffff;
+  --game-font: 'Red Rose', sans-serif;
+  --header-bg: rgba(134, 233, 214, 0.2);
+  --accent: #4dd5bc;
+  --exit-bg: rgba(134, 233, 214, 0.2);
+  --exit-border: #4dd5bc;
+  --exit-text: #ffffff;
+  --card-back: linear-gradient(212.26deg, #4dd5bc 29.42%, #286f62 123.94%);
+  --card-front: #e8f3f0;
+  --player-blue: #2bb1ff;
+  --player-orange: #f58e39;
+  --card-radius: 0;
+  --card-aspect: 1 / 1;
+  --card-image-padding: 0;
+}
+
+[data-theme='gaming'] {
+  --game-bg: linear-gradient(222.89deg, #294f60 19.4%, #2086b4 111.63%);
+  --game-text: #ffffff;
+  --game-font: 'Orbitron', sans-serif;
+  --header-bg: rgba(253, 150, 201, 0.2);
+  --accent: #e71c4f;
+  --exit-bg: rgba(237, 27, 118, 0.05);
+  --exit-border: #e71c4f;
+  --exit-text: #ffffff;
+  --card-back: linear-gradient(140.09deg, #ed1b76 1.28%, #0a2835 142.53%);
+  --card-front: #f6f1f3;
+  --player-blue: #097fc5;
+  --player-orange: #ea6900;
+  --card-radius: 16px;
+  --card-aspect: 105 / 120;
+  --card-image-padding: 0;
+  --score-bg: #ffffff;
+}
+
+[data-theme='da-projects'] {
+  --game-bg: #bfe5f2;
+  --game-text: #1e7594;
+  --game-font: 'Figtree', sans-serif;
+  --header-bg: #ffffff;
+  --accent: #1e7594;
+  --exit-bg: #bfe5f2;
+  --exit-border: transparent;
+  --exit-text: #1e7594;
+  --card-back: #1e7594;
+  --card-front: #f0f4f5;
+  --player-blue: #097fc5;
+  --player-orange: #ea6900;
+  --card-radius: 12px;
+  --card-aspect: 120 / 100;
+  --card-image-padding: 0;
+}
+
+[data-theme='foods'] {
+  --game-bg: #e8e2dc;
+  --game-text: #1e7594;
+  --game-font: 'Klee One', sans-serif;
+  --header-bg: #ffffff;
+  --accent: #f3832d;
+  --exit-bg: #fff9f2;
+  --exit-border: #f3832d;
+  --exit-text: #f3832d;
+  --exit-font: 'Delius Unicase', sans-serif;
+  --card-back: #f3832d;
+  --card-front: #f7e6d5;
+  --player-blue: #097fc5;
+  --player-orange: #ea6900;
+  --card-radius: 0;
+  --card-aspect: 1 / 1;
+  --card-image-padding: 14%;
+}
