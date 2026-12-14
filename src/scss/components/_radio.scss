@@ -1,0 +1,74 @@
+@use '../abstracts' as *;
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: $space-m;
+  border: none;
+}
+
+.radio-group__title {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  margin-bottom: $space-m;
+  font-size: $fs-h2;
+  font-weight: $font-weight-bold;
+}
+
+.radio-group__icon {
+  width: 32px;
+  height: 32px;
+}
+
+.radio-group__options {
+  display: flex;
+  flex-direction: column;
+  gap: $space-s;
+  padding-left: 44px;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.radio__input {
+  @include visually-hidden;
+}
+
+.radio__icon {
+  width: 24px;
+  height: 24px;
+  background: url('../assets/icons/radio.svg') center / contain no-repeat;
+}
+
+.radio__line {
+  width: 41px;
+  height: 17px;
+  background: url('../assets/icons/selected-line.svg') center / contain no-repeat;
+  visibility: hidden;
+}
+
+// Gewählter Eintrag: anderes Icon, fette Schrift, gelbe Linie
+.radio__input:checked {
+  ~ .radio__icon {
+    background-image: url('../assets/icons/radio-checked.svg');
+  }
+
+  ~ .radio__label {
+    font-weight: $font-weight-bold;
+  }
+
+  ~ .radio__line {
+    visibility: visible;
+  }
+}
+
+.radio__input:focus-visible ~ .radio__label {
+  outline: 2px solid $color-secondary-yellow;
+  outline-offset: 2px;
+}
