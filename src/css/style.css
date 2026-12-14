@@ -1,0 +1,773 @@
+@font-face {
+  font-family: "Almarai";
+  src: url("../assets/fonts/almarai-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Almarai";
+  src: url("../assets/fonts/almarai-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Red Rose";
+  src: url("../assets/fonts/red-rose-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Orbitron";
+  src: url("../assets/fonts/orbitron-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("../assets/fonts/figtree-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Klee One";
+  src: url("../assets/fonts/klee-one-600-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Delius Unicase";
+  src: url("../assets/fonts/delius-unicase-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Almarai", sans-serif;
+  font-size: 20px;
+  color: #303131;
+  background-color: #ffffff;
+}
+
+[data-theme=code-vibes] {
+  --game-bg: #303131;
+  --game-text: #ffffff;
+  --game-font: 'Red Rose', sans-serif;
+  --header-bg: rgba(134, 233, 214, 0.2);
+  --accent: #4dd5bc;
+  --exit-bg: rgba(134, 233, 214, 0.2);
+  --exit-border: #4dd5bc;
+  --exit-text: #ffffff;
+  --card-back: linear-gradient(212.26deg, #4dd5bc 29.42%, #286f62 123.94%);
+  --card-front: #e8f3f0;
+  --player-blue: #2bb1ff;
+  --player-orange: #f58e39;
+  --card-radius: 0;
+  --card-aspect: 1 / 1;
+  --card-image-padding: 0;
+}
+
+[data-theme=gaming] {
+  --game-bg: linear-gradient(222.89deg, #294f60 19.4%, #2086b4 111.63%);
+  --game-text: #ffffff;
+  --game-font: 'Orbitron', sans-serif;
+  --header-bg: rgba(253, 150, 201, 0.2);
+  --accent: #e71c4f;
+  --exit-bg: rgba(237, 27, 118, 0.05);
+  --exit-border: #e71c4f;
+  --exit-text: #ffffff;
+  --card-back: linear-gradient(140.09deg, #ed1b76 1.28%, #0a2835 142.53%);
+  --card-front: #f6f1f3;
+  --player-blue: #097fc5;
+  --player-orange: #ea6900;
+  --card-radius: 16px;
+  --card-aspect: 105 / 120;
+  --card-image-padding: 0;
+  --score-bg: #ffffff;
+}
+
+[data-theme=da-projects] {
+  --game-bg: #bfe5f2;
+  --game-text: #1e7594;
+  --game-font: 'Figtree', sans-serif;
+  --header-bg: #ffffff;
+  --accent: #1e7594;
+  --exit-bg: #bfe5f2;
+  --exit-border: transparent;
+  --exit-text: #1e7594;
+  --card-back: #1e7594;
+  --card-front: #f0f4f5;
+  --player-blue: #097fc5;
+  --player-orange: #ea6900;
+  --card-radius: 12px;
+  --card-aspect: 120 / 100;
+  --card-image-padding: 0;
+}
+
+[data-theme=foods] {
+  --game-bg: #e8e2dc;
+  --game-text: #1e7594;
+  --game-font: 'Klee One', sans-serif;
+  --header-bg: #ffffff;
+  --accent: #f3832d;
+  --exit-bg: #fff9f2;
+  --exit-border: #f3832d;
+  --exit-text: #f3832d;
+  --exit-font: 'Delius Unicase', sans-serif;
+  --card-back: #f3832d;
+  --card-front: #f7e6d5;
+  --player-blue: #097fc5;
+  --player-orange: #ea6900;
+  --card-radius: 0;
+  --card-aspect: 1 / 1;
+  --card-image-padding: 14%;
+}
+
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  border: none;
+  font-family: "Red Rose", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: #303131;
+  background-color: #f0ea6e;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.button-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.button-primary__icon {
+  width: 44px;
+  height: 32px;
+}
+
+.button-primary__arrow {
+  width: 33px;
+}
+
+.button-small {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border: none;
+  font-family: "Red Rose", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #303131;
+  background-color: #f0ea6e;
+  transition: transform 0.2s ease;
+}
+.button-small:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+.button-small:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.button-small__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.button-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border: 1px solid var(--exit-border);
+  border-radius: var(--card-radius);
+  font-family: var(--exit-font, var(--game-font));
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--exit-text);
+  background: var(--exit-bg);
+  transition: filter 0.2s ease;
+}
+.button-exit:hover {
+  filter: brightness(1.2);
+}
+
+.button-exit__icon {
+  width: 30px;
+  height: 30px;
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-image: url("../assets/icons/exit.svg");
+}
+
+.button-popup {
+  padding: 12px 24px;
+  border: 2px solid var(--accent);
+  border-radius: var(--card-radius);
+  font-family: var(--exit-font, var(--game-font));
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--game-text);
+  background: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.button-popup:hover {
+  color: #ffffff;
+  background-color: var(--accent);
+}
+
+.pawn {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-image: url("../assets/icons/chess-pawn.svg");
+}
+
+.pawn--blue {
+  color: var(--player-blue);
+}
+
+.pawn--orange {
+  color: var(--player-orange);
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: none;
+}
+
+.radio-group__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.radio-group__icon {
+  width: 32px;
+  height: 32px;
+}
+
+.radio-group__options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 44px;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.radio__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.radio__icon {
+  width: 24px;
+  height: 24px;
+  background: url("../assets/icons/radio.svg") center/contain no-repeat;
+}
+
+.radio__line {
+  width: 41px;
+  height: 17px;
+  background: url("../assets/icons/selected-line.svg") center/contain no-repeat;
+  visibility: hidden;
+}
+
+.radio__input:checked ~ .radio__icon {
+  background-image: url("../assets/icons/radio-checked.svg");
+}
+.radio__input:checked ~ .radio__label {
+  font-weight: 700;
+}
+.radio__input:checked ~ .radio__line {
+  visibility: visible;
+}
+
+.radio__input:focus-visible ~ .radio__label {
+  outline: 2px solid #f0ea6e;
+  outline-offset: 2px;
+}
+
+.card {
+  width: var(--card-size);
+  aspect-ratio: var(--card-aspect);
+  padding: 0;
+  border: none;
+  background: none;
+  perspective: 800px;
+}
+
+.card__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.card--flipped .card__inner {
+  transform: rotateY(180deg);
+}
+
+.card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  box-shadow: 4px 4px 3px rgba(0, 0, 0, 0.2);
+  backface-visibility: hidden;
+}
+
+.card__face--back {
+  background: var(--card-back);
+}
+.card__face--back::before {
+  content: "";
+  width: 50%;
+  height: 40%;
+  background: url("../assets/img/cards/shared/card-back-logo.png") center/contain no-repeat;
+  opacity: 0.2;
+}
+
+.card__face--front {
+  padding: var(--card-image-padding);
+  background: var(--card-front);
+  transform: rotateY(180deg);
+}
+
+.card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card__placeholder {
+  font-family: var(--game-font);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.card:hover:not(.card--flipped) .card__inner {
+  transform: scale(1.04);
+}
+
+.card--matched {
+  cursor: default;
+}
+
+.exit-dialog {
+  margin: auto;
+  padding: 54px;
+  border: none;
+  border-radius: var(--card-radius);
+  font-family: var(--game-font);
+  color: #303131;
+  background-color: #ffffff;
+}
+.exit-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.exit-dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+}
+
+.exit-dialog__question {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.exit-dialog__actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.exit-dialog__button {
+  padding: 12px 24px;
+  border: 2px solid var(--accent);
+  border-radius: var(--card-radius);
+  font-family: var(--exit-font, var(--game-font));
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--accent);
+}
+.exit-dialog__button:hover {
+  filter: brightness(1.1);
+}
+
+.exit-dialog__button--secondary {
+  color: var(--accent);
+  background-color: transparent;
+}
+
+.home {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 100px;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #ffffff;
+  background-color: #303131;
+}
+
+.home__text {
+  position: relative;
+  z-index: 1;
+}
+
+.home__subtitle {
+  font-size: 48px;
+}
+
+.home__title {
+  font-family: "Red Rose", sans-serif;
+  font-size: clamp(48px, 10vw, 140px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.home__controller {
+  position: absolute;
+  left: -88px;
+  bottom: -60px;
+  width: 414px;
+  transform: rotate(37deg);
+  animation: controller-float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes controller-float {
+  0%, 100% {
+    transform: rotate(37deg) translateY(0);
+  }
+  50% {
+    transform: rotate(30deg) translateY(-24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home__controller {
+    animation: none;
+  }
+}
+.settings {
+  max-width: 1103px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 54px 20px;
+}
+
+.settings__headline {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 54px;
+}
+
+.settings__title {
+  font-family: "Red Rose", sans-serif;
+  font-size: 54px;
+  font-weight: 700;
+}
+
+.settings__title-line {
+  width: 251px;
+}
+
+.settings__form {
+  display: flex;
+  justify-content: space-between;
+  gap: 54px;
+}
+@media (max-width: 1024px) {
+  .settings__form {
+    flex-direction: column;
+  }
+}
+
+.settings__options {
+  display: flex;
+  flex-direction: column;
+  gap: 54px;
+}
+
+.settings__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 54px;
+}
+
+.settings__summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background-color: #f6f6f6;
+}
+
+.settings__summary-divider {
+  width: 19px;
+  height: 53px;
+  background: url("../assets/icons/divider-slash.svg") center/56px 8px no-repeat;
+  transform: rotate(109deg);
+}
+
+.theme-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 53px;
+  width: 460px;
+  max-width: 100%;
+  height: 412px;
+  padding: 17px 16px;
+  border-radius: 16px;
+  font-family: var(--game-font);
+  color: var(--game-text);
+  background: var(--game-bg);
+  --card-size: 160px;
+}
+
+.theme-preview__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px;
+  border-radius: 10px;
+  font-size: 10px;
+  background: var(--header-bg);
+}
+
+.theme-preview__score {
+  display: flex;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.theme-preview__player--blue {
+  color: var(--player-blue);
+}
+
+.theme-preview__player--orange {
+  color: var(--player-orange);
+}
+
+.theme-preview__exit {
+  padding: 4px 8px;
+  border: 1px solid var(--exit-border);
+  color: var(--exit-text);
+  background: var(--exit-bg);
+}
+
+.theme-preview__cards {
+  position: relative;
+  height: 220px;
+}
+
+.theme-preview__card {
+  width: var(--card-size);
+  aspect-ratio: var(--card-aspect);
+}
+.theme-preview__card.card__face--back {
+  left: 40px;
+  transform: rotate(-6deg);
+}
+.theme-preview__card.card__face--front {
+  left: 190px;
+  top: 30px;
+  transform: rotate(8deg);
+}
+
+body[data-theme] {
+  font-family: var(--game-font);
+  color: var(--game-text);
+  background: var(--game-bg);
+  background-attachment: fixed;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 54px;
+  max-width: 1217px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 41px 20px;
+}
+
+.game__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+}
+
+.game__score {
+  display: flex;
+  gap: 20px;
+  padding: 17px 20px;
+  border-radius: var(--card-radius);
+  font-size: 24px;
+  font-weight: 700;
+  background: var(--score-bg, var(--header-bg));
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.score--blue {
+  color: var(--player-blue);
+}
+
+.score--orange {
+  color: var(--player-orange);
+}
+
+.game__current-player {
+  font-size: 26px;
+}
+.game__current-player .pawn {
+  width: 29px;
+  height: 29px;
+}
+
+.board {
+  --gap: 16px;
+  --card-size: min(
+    120px,
+    (100vw - 2 * 20px - (var(--columns) - 1) * var(--gap)) / var(--columns),
+    (100vh - 220px - (var(--rows) - 1) * var(--gap)) / var(--rows)
+  );
+  display: grid;
+  grid-template-columns: repeat(var(--columns), var(--card-size));
+  gap: var(--gap);
+}
+
+.game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 100vh;
+  padding: 20px;
+  text-align: center;
+}
+
+.game-over__title {
+  font-size: clamp(48px, 10vw, 120px);
+  font-weight: 700;
+}
+
+.game-over__label {
+  font-size: 32px;
+}
+
+.game-over__score {
+  display: flex;
+  gap: 54px;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.game-over__player--blue,
+.game-over--blue .game-over__winner {
+  color: var(--player-blue);
+}
+
+.game-over__player--orange,
+.game-over--orange .game-over__winner {
+  color: var(--player-orange);
+}
+
+.game-over__winner {
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 700;
+}
+
+.game-over__pawns {
+  display: flex;
+  gap: 24px;
+}
+
+.game-over__illustration {
+  width: 200px;
+  height: 250px;
+  animation: winner-bounce 1.2s ease-in-out infinite;
+}
+
+@keyframes winner-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
