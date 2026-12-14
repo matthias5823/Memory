@@ -1,0 +1,65 @@
+@use '../abstracts' as *;
+
+.game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xl;
+  min-height: 100vh;
+  padding: $space-l;
+  text-align: center;
+}
+
+.game-over__title {
+  font-size: clamp(48px, 10vw, 120px);
+  font-weight: $font-weight-bold;
+}
+
+.game-over__label {
+  font-size: 32px;
+}
+
+.game-over__score {
+  display: flex;
+  gap: $space-xxl;
+  font-size: 48px;
+  font-weight: $font-weight-bold;
+}
+
+.game-over__player--blue,
+.game-over--blue .game-over__winner {
+  color: var(--player-blue);
+}
+
+.game-over__player--orange,
+.game-over--orange .game-over__winner {
+  color: var(--player-orange);
+}
+
+.game-over__winner {
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: $font-weight-bold;
+}
+
+.game-over__pawns {
+  display: flex;
+  gap: $space-xl;
+}
+
+.game-over__illustration {
+  width: 200px;
+  height: 250px;
+  animation: winner-bounce 1.2s ease-in-out infinite;
+}
+
+@keyframes winner-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-16px);
+  }
+}
