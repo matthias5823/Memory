@@ -1,0 +1,74 @@
+@use '../abstracts' as *;
+
+body[data-theme] {
+  font-family: var(--game-font);
+  color: var(--game-text);
+  background: var(--game-bg);
+  background-attachment: fixed;
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-xxl;
+  max-width: 1217px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 41px $space-l;
+}
+
+.game__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-m;
+  width: 100%;
+}
+
+.game__score {
+  display: flex;
+  gap: $space-l;
+  padding: 17px $space-l;
+  border-radius: var(--card-radius);
+  font-size: $fs-h2;
+  font-weight: $font-weight-bold;
+  background: var(--score-bg, var(--header-bg));
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.score--blue {
+  color: var(--player-blue);
+}
+
+.score--orange {
+  color: var(--player-orange);
+}
+
+.game__current-player {
+  font-size: 26px;
+
+  .pawn {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+// Spielfeld: Kartengröße passt sich an Fensterbreite und -höhe an
+.board {
+  --gap: #{$space-m};
+  --card-size: min(
+    120px,
+    (100vw - 2 * #{$space-l} - (var(--columns) - 1) * var(--gap)) / var(--columns),
+    (100vh - 220px - (var(--rows) - 1) * var(--gap)) / var(--rows)
+  );
+  display: grid;
+  grid-template-columns: repeat(var(--columns), var(--card-size));
+  gap: var(--gap);
+}
