@@ -33,12 +33,15 @@
   backface-visibility: hidden;
 }
 
-// Rückseite: Theme-Farbe mit Logo (20 % Deckkraft wie in Figma)
+// Rückseite: Theme-Farbe mit Logo (20 % Deckkraft wie in Figma).
+// Themes mit eigenem Rückseiten-Bild setzen --card-back auf das Bild
+// und blenden das Logo über --card-back-logo-display aus.
 .card__face--back {
   background: var(--card-back);
 
   &::before {
     content: '';
+    display: var(--card-back-logo-display, block);
     width: 50%;
     height: 40%;
     background: url('../assets/img/cards/shared/card-back-logo.png') center / contain no-repeat;
