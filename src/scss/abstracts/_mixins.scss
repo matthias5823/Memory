@@ -1,0 +1,33 @@
+@use 'variables' as *;
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin respond($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+/// Färbt ein einfarbiges SVG-Icon in der Textfarbe ein.
+/// Das Bild selbst kommt per mask-image an der Stelle, die den Mixin nutzt
+/// (Vite kann Pfade nur dort auflösen, nicht als Mixin-Parameter).
+@mixin icon-mask {
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+/// Versteckt ein Element optisch, Screenreader lesen es weiterhin.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
