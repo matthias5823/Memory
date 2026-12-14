@@ -1,0 +1,38 @@
+// Werte aus Figma (Datei "Memory (Kopie)", Seiten Home + Settings).
+
+// Farben (globale Figma-Variablen)
+$color-primary-dark: #303131; // Figma: "Primary Dark"
+$color-secondary-yellow: #f0ea6e; // Figma: "secondary yellow"
+$color-white: #ffffff;
+$color-light-grey: #f6f6f6; // Settings-Auswahlleiste
+
+// Schriften
+$font-primary: 'Almarai', sans-serif; // Fließtext, Settings
+$font-headline: 'Red Rose', sans-serif; // Headlines, Buttons
+
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+
+// Schriftgrößen (Desktop 1440px)
+$fs-hero: 140px; // "Ready to play?"
+$fs-h1: 54px; // "Settings"
+$fs-subtitle: 48px; // "It's play time."
+$fs-button-primary: 40px; // "Play"
+$fs-h2: 24px; // "Game themes", "Choose player"
+$fs-body: 20px; // Radio-Labels, kleine Buttons
+
+// Abstände
+$space-xs: 8px;
+$space-s: 12px;
+$space-m: 16px;
+$space-l: 20px;
+$space-xl: 24px;
+$space-xxl: 54px;
+
+// Breakpoints
+$bp-mobile: 600px;
+$bp-tablet: 1024px;
+$bp-desktop: 1440px;
+
+// Animation
+$transition-flip: 0.5s ease;
