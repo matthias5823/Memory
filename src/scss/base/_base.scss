@@ -1,0 +1,9 @@
+@use '../abstracts' as *;
+
+body {
+  min-height: 100vh;
+  font-family: $font-primary;
+  font-size: $fs-body;
+  color: $color-primary-dark;
+  background-color: $color-white;
+}
