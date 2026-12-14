@@ -10,14 +10,14 @@ export const THEME_LABELS: Record<ThemeName, string> = {
 export const THEME_NAMES = Object.keys(THEME_LABELS) as ThemeName[];
 
 /** Alle Kartenbilder, von Vite beim Build eingesammelt (Pfad -> URL). */
-const cardImages = import.meta.glob<string>('../../assets/img/cards/*/*-[0-9][0-9].png', {
+const cardImages = import.meta.glob<string>('../../assets/img/cards/*/*-[0-9][0-9].{png,svg}', {
   eager: true,
   query: '?url',
   import: 'default',
 });
 
-/** Kartenbilder heißen "<theme>-<nummer>.png", z. B. "foods-07.png". */
-const CARD_IMAGE_PATTERN = /\/cards\/([a-z-]+)\/\1-\d{2}\.png$/;
+/** Kartenbilder heißen "<theme>-<nummer>.png" oder ".svg", z. B. "foods-07.png". */
+const CARD_IMAGE_PATTERN = /\/cards\/([a-z-]+)\/\1-\d{2}\.(png|svg)$/;
 
 /**
  * Liefert die URLs aller vorhandenen Kartenbilder eines Themes.
