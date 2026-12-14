@@ -1,0 +1,58 @@
+@use '../abstracts' as *;
+
+.home {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 100px;
+  min-height: 100vh;
+  overflow: hidden;
+  color: $color-white;
+  background-color: $color-primary-dark;
+}
+
+.home__text {
+  position: relative;
+  z-index: 1;
+}
+
+.home__subtitle {
+  font-size: $fs-subtitle;
+}
+
+.home__title {
+  font-family: $font-headline;
+  font-size: clamp(48px, 10vw, $fs-hero);
+  font-weight: $font-weight-bold;
+  line-height: 1;
+}
+
+// Großer Controller unten links, schwebt langsam (Checkliste: Animation)
+.home__controller {
+  position: absolute;
+  left: -88px;
+  bottom: -60px;
+  width: 414px;
+  transform: rotate(37deg);
+  animation: controller-float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes controller-float {
+  0%,
+  100% {
+    transform: rotate(37deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(30deg) translateY(-24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home__controller {
+    animation: none;
+  }
+}
