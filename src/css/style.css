@@ -101,7 +101,9 @@ body {
   --exit-bg: rgba(237, 27, 118, 0.05);
   --exit-border: #e71c4f;
   --exit-text: #ffffff;
-  --card-back: linear-gradient(140.09deg, #ed1b76 1.28%, #0a2835 142.53%);
+  --card-back: url('../assets/img/cards/gaming/gaming-back.svg') center / cover no-repeat,
+    linear-gradient(140.09deg, #ed1b76 1.28%, #0a2835 142.53%);
+  --card-back-logo-display: none;
   --card-front: #f6f1f3;
   --player-blue: #097fc5;
   --player-orange: #ea6900;
