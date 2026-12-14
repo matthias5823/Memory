@@ -1,0 +1,131 @@
+@use '../abstracts' as *;
+
+.settings {
+  max-width: 1103px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: $space-xxl $space-l;
+}
+
+.settings__headline {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: $space-xxl;
+}
+
+.settings__title {
+  font-family: $font-headline;
+  font-size: $fs-h1;
+  font-weight: $font-weight-bold;
+}
+
+.settings__title-line {
+  width: 251px;
+}
+
+.settings__form {
+  display: flex;
+  justify-content: space-between;
+  gap: $space-xxl;
+
+  @include respond($bp-tablet) {
+    flex-direction: column;
+  }
+}
+
+.settings__options {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xxl;
+}
+
+.settings__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: $space-xxl;
+}
+
+.settings__summary {
+  display: flex;
+  align-items: center;
+  gap: $space-m;
+  padding: 14px $space-l;
+  background-color: $color-light-grey;
+}
+
+.settings__summary-divider {
+  width: 19px;
+  height: 53px;
+  background: url('../assets/icons/divider-slash.svg') center / 56px 8px no-repeat;
+  transform: rotate(109deg);
+}
+
+// Vorschau des Spielfelds im gewählten Theme
+.theme-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 53px;
+  width: 460px;
+  max-width: 100%;
+  height: 412px;
+  padding: 17px $space-m;
+  border-radius: 16px;
+  font-family: var(--game-font);
+  color: var(--game-text);
+  background: var(--game-bg);
+  --card-size: 160px;
+}
+
+.theme-preview__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-xs $space-l;
+  border-radius: 10px;
+  font-size: 10px;
+  background: var(--header-bg);
+}
+
+.theme-preview__score {
+  display: flex;
+  gap: $space-xs;
+  font-weight: $font-weight-bold;
+}
+
+.theme-preview__player--blue {
+  color: var(--player-blue);
+}
+
+.theme-preview__player--orange {
+  color: var(--player-orange);
+}
+
+.theme-preview__exit {
+  padding: 4px $space-xs;
+  border: 1px solid var(--exit-border);
+  color: var(--exit-text);
+  background: var(--exit-bg);
+}
+
+.theme-preview__cards {
+  position: relative;
+  height: 220px;
+}
+
+.theme-preview__card {
+  width: var(--card-size);
+  aspect-ratio: var(--card-aspect);
+
+  &.card__face--back {
+    left: 40px;
+    transform: rotate(-6deg);
+  }
+
+  &.card__face--front {
+    left: 190px;
+    top: 30px;
+    transform: rotate(8deg);
+  }
+}
