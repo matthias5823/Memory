@@ -202,6 +202,12 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax($highscore-column-min-width, 1fr));
   gap: $space-xl;
+  margin-top: $space-xl;
+
+  // erst nach Klick auf "Show highscores" sichtbar
+  &[hidden] {
+    display: none;
+  }
 }
 
 // Schmale Fenster: Vorschau wächst mit der Breite, Karten und ihre

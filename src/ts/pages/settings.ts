@@ -29,6 +29,9 @@ const PLAYER_OPTIONS: RadioOption[] = [
 /** Options of the "Board size" group. */
 const BOARD_SIZE_OPTIONS: RadioOption[] = BOARD_SIZES.map((size) => ({ value: String(size), label: `${size} cards` }));
 
+/** Text of the button that shows or hides the highscores. */
+const HIGHSCORE_BUTTON_LABELS = { show: 'Show highscores', hide: 'Hide highscores' };
+
 /**
  * Renders the settings page (user stories 2 and 3).
  * @param container - Element the page is rendered into
@@ -42,6 +45,9 @@ export function renderSettingsPage(container: HTMLElement): void {
   if (form) {
     bindThemeHoverPreview(form);
   }
+  container
+    .querySelector<HTMLButtonElement>('[data-action="toggle-highscores"]')
+    ?.addEventListener('click', (event) => toggleHighscores(event.currentTarget as HTMLButtonElement));
   updateSettingsView(appState.draft);
 }
 
@@ -232,7 +238,9 @@ function getHighscoreOverviewTemplate(): string {
   return `
     <section class="settings__highscores">
       <h2 class="settings__highscores-title">Highscores</h2>
-      <div class="settings__highscore-tables">${tables}</div>
+      <button class="button-toggle" type="button" data-action="toggle-highscores"
+        aria-expanded="false" aria-controls="highscore-tables">${HIGHSCORE_BUTTON_LABELS.show}</button>
+      <div class="settings__highscore-tables" id="highscore-tables" hidden>${tables}</div>
     </section>
   `;
 }
@@ -258,4 +266,19 @@ function getPlayerSummary(draft: SettingsDraft): string {
     return 'Player';
   }
   return draft.playerName || PLAYER_LABELS[draft.player];
+}
+
+/**
+ * Shows or hides the highscore tables and updates the button.
+ * @param button - The button that was clicked
+ */
+function toggleHighscores(button: HTMLButtonElement): void {
+  const tables = document.getElementById('highscore-tables');
+  if (!tables) {
+    return;
+  }
+  const isExpanded = button.getAttribute('aria-expanded') !== 'true';
+  tables.hidden = !isExpanded;
+  button.setAttribute('aria-expanded', String(isExpanded));
+  button.textContent = isExpanded ? HIGHSCORE_BUTTON_LABELS.hide : HIGHSCORE_BUTTON_LABELS.show;
 }

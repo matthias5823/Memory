@@ -119,3 +119,24 @@
     background-color: var(--accent);
   }
 }
+
+// Umschalt-Button mit Rahmen (z. B. "Show highscores" auf der Settings-Seite)
+.button-toggle {
+  padding: $space-s $space-xl;
+  border: $border-width solid $color-primary-dark;
+  font-family: $font-headline;
+  font-size: $fs-body;
+  font-weight: $font-weight-bold;
+  color: $color-primary-dark;
+  background-color: transparent;
+  transition: background-color $transition-hover;
+
+  &:hover {
+    background-color: $color-secondary-yellow;
+  }
+
+  &:focus-visible {
+    outline: $border-width solid $color-secondary-yellow;
+    outline-offset: $border-width;
+  }
+}
