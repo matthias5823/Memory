@@ -49,10 +49,18 @@ Memory-Spiel (Developer Akademie, Modul 14) mit TypeScript und SCSS.
 ## Konventionen
 
 - Code muss für Menschen lesbar sein: sprechende Namen, kurze Funktionen mit
-  einer Aufgabe, JSDoc für Funktionen, keine Magic Numbers.
+  einer Aufgabe, keine Magic Numbers.
+- Jede Funktion (auch private) hat einen Doc-Kommentar nach JSDoc/TSDoc-Standard
+  auf Englisch: Beschreibung, `@param name - …` für jeden Parameter,
+  `@returns` bei Rückgabewert. Auch Konstanten und Typen auf Englisch.
 - Farben, Schriften, Abstände nur über SCSS-Variablen oder Theme-Properties,
   nicht hart im Code.
 - BEM-ähnliche Klassennamen (`.block__element--modifier`).
+- Responsive: `respond($bp)` für Breiten, `compact` (Handy hoch oder quer) und
+  `landscape-short` (Handy quer, Header links neben dem Spielfeld). Im Hochformat
+  wird 24 Karten von 6x4 auf 4x6 gedreht. Kartengröße rechnet mit
+  `--card-height-ratio` aus dem Theme. Hover-Effekte, die nach dem Tippen hängen
+  bleiben würden, nur in `@media (hover: hover)`.
 - Einrückung 2 Leerzeichen, UTF-8, LF (siehe `.editorconfig`).
 
 ## Umgesetzte Entscheidungen (nicht eindeutig aus Figma/Checkliste)
@@ -64,6 +72,14 @@ Memory-Spiel (Developer Akademie, Modul 14) mit TypeScript und SCSS.
   Texte und Layout von Exit-Pop-up und Game-Over-Seiten sind angenähert, weil
   das Figma-Tool-Limit erreicht war.
 - Fehlt ein Kartenbild, zeigt die Karte die Nummer des Motivs (Platzhalter).
+- Highscore (Wunsch des Nutzers, nicht in Figma): Local Storage, Schlüssel
+  `memory-highscores`, je Spielfeldgröße die besten 5. Nur der Gewinner wird
+  gespeichert, Unentschieden nicht. Sortierung: wenigste Züge, dann kürzeste Zeit.
+  Ein Zug = zwei Karten aufgedeckt. Anzeige: Name / Züge / Dauer / `17:26 | 15.12.26`.
+- Namen kann nur die bei "Choose player" gewählte Farbe eintragen (optional);
+  gewinnt die andere Farbe, wird "Blue"/"Orange" gespeichert.
+- Highscore-Übersicht aller Größen unten auf der Settings-Seite; Game Over zeigt
+  nach dem Gewinner die Top 5 der gespielten Größe, neuer Eintrag hervorgehoben.
 
 ## Offene Punkte
 
