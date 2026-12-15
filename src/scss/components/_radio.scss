@@ -53,19 +53,36 @@
   visibility: hidden;
 }
 
-// Gewählter Eintrag: anderes Icon, fette Schrift, gelbe Linie
-.radio__input:checked {
-  ~ .radio__icon {
-    background-image: url('../assets/icons/radio-checked.svg');
-  }
+// Unsichtbare fette Kopie des Textes reserviert die Breite, damit beim
+// Wechsel auf fett nichts verrutscht (Text kommt aus data-text).
+.radio__label {
+  display: inline-flex;
+  flex-direction: column;
 
-  ~ .radio__label {
+  &::after {
+    content: attr(data-text);
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
     font-weight: $font-weight-bold;
+    user-select: none;
   }
+}
 
-  ~ .radio__line {
-    visibility: visible;
-  }
+// Hover und gewählter Eintrag: Icon mit Punkt, fette Schrift
+.radio:hover .radio__icon,
+.radio__input:checked ~ .radio__icon {
+  background-image: url('../assets/icons/radio-checked.svg');
+}
+
+.radio:hover .radio__label,
+.radio__input:checked ~ .radio__label {
+  font-weight: $font-weight-bold;
+}
+
+// Nur der gewählte Eintrag bekommt die gelbe Linie
+.radio__input:checked ~ .radio__line {
+  visibility: visible;
 }
 
 .radio__input:focus-visible ~ .radio__label {
