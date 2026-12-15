@@ -1,9 +1,10 @@
 import type { Card } from '../types';
 
 /**
- * Erstellt den Button für eine Karte. Rückseite und Vorderseite liegen
- * übereinander, das Umdrehen passiert per CSS (Klasse card--flipped).
- * @param card - Daten der Karte
+ * Creates the button for a card. Back and front lie on top of each other;
+ * flipping is done in CSS via the class `card--flipped`.
+ * @param card - Data of the card
+ * @returns The card button
  */
 export function createCardElement(card: Card): HTMLButtonElement {
   const button = document.createElement('button');
@@ -21,9 +22,9 @@ export function createCardElement(card: Card): HTMLButtonElement {
 }
 
 /**
- * Überträgt den Zustand der Karte auf ihr Element.
- * @param element - Button der Karte
- * @param card - aktuelle Daten der Karte
+ * Applies the state of a card to its element.
+ * @param element - Button of the card
+ * @param card - Current data of the card
  */
 export function updateCardElement(element: HTMLButtonElement, card: Card): void {
   element.classList.toggle('card--flipped', card.isFlipped || card.isMatched);
@@ -31,7 +32,11 @@ export function updateCardElement(element: HTMLButtonElement, card: Card): void 
   element.disabled = card.isMatched;
 }
 
-/** Bild des Motivs oder, falls das Bild noch fehlt, die Nummer des Motivs. */
+/**
+ * Builds the content of the front side.
+ * @param card - Data of the card
+ * @returns The motif image, or the motif number if the image is missing
+ */
 function getFrontContent(card: Card): string {
   if (card.imageUrl) {
     return `<img class="card__image" src="${card.imageUrl}" alt="" />`;

@@ -1,3 +1,7 @@
+/**
+ * Entry point: registers all pages with the router and shows the home page.
+ * @packageDocumentation
+ */
 import { renderGameOverPage } from './ts/pages/game-over';
 import { renderGamePage } from './ts/pages/game';
 import { renderHomePage } from './ts/pages/home';

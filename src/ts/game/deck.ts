@@ -1,15 +1,17 @@
 import type { BoardSize, Card, ThemeName } from '../types';
 import { getCardImageUrls } from './themes';
 
+/** A motif that appears on exactly one pair of cards. */
 interface Motif {
   motifId: number;
   imageUrl: string | null;
 }
 
 /**
- * Erstellt ein gemischtes Kartendeck mit boardSize / 2 Paaren.
- * @param theme - Theme, aus dem die Motive kommen
- * @param boardSize - Anzahl Karten
+ * Creates a shuffled deck with `boardSize / 2` pairs.
+ * @param theme - Theme the motifs come from
+ * @param boardSize - Number of cards
+ * @returns The shuffled cards
  */
 export function createDeck(theme: ThemeName, boardSize: BoardSize): Card[] {
   const motifs = pickMotifs(theme, boardSize / 2);
@@ -18,8 +20,11 @@ export function createDeck(theme: ThemeName, boardSize: BoardSize): Card[] {
 }
 
 /**
- * Wählt zufällige Motive. Fehlt ein Bild, bleibt imageUrl null und die
- * Karte zeigt stattdessen ihre Nummer.
+ * Picks random motifs. If an image is missing, `imageUrl` stays `null`
+ * and the card shows its number instead.
+ * @param theme - Theme the motifs come from
+ * @param pairCount - Number of motifs needed
+ * @returns One motif per pair
  */
 function pickMotifs(theme: ThemeName, pairCount: number): Motif[] {
   const imageUrls = shuffle(getCardImageUrls(theme));
@@ -29,13 +34,20 @@ function pickMotifs(theme: ThemeName, pairCount: number): Motif[] {
   }));
 }
 
+/**
+ * Creates a face-down card with the given motif.
+ * @param id - Unique id of the card
+ * @param motif - Motif shown on the front
+ * @returns The new card
+ */
 function createCard(id: number, motif: Motif): Card {
   return { id, ...motif, isFlipped: false, isMatched: false };
 }
 
 /**
- * Gibt eine gemischte Kopie zurück (Fisher-Yates).
- * @param items - zu mischende Elemente
+ * Returns a shuffled copy of the items (Fisher-Yates).
+ * @param items - Items to shuffle
+ * @returns A new array in random order
  */
 export function shuffle<T>(items: T[]): T[] {
   const result = [...items];

@@ -4,8 +4,8 @@ import controllerIcon from '../../assets/icons/controller.svg';
 import { navigateTo } from '../router';
 
 /**
- * Rendert die Startseite (User Story 1).
- * @param container - Element, in das die Seite gerendert wird
+ * Renders the home page (user story 1).
+ * @param container - Element the page is rendered into
  */
 export function renderHomePage(container: HTMLElement): void {
   container.innerHTML = `

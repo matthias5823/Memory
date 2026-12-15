@@ -1,6 +1,6 @@
 /**
- * Fragt nach, ob das Spiel wirklich verlassen werden soll.
- * @param onConfirm - wird aufgerufen, wenn der Spieler "Exit game" bestätigt
+ * Asks whether the player really wants to leave the game.
+ * @param onConfirm - Called when the player confirms with "Exit game"
  */
 export function openExitDialog(onConfirm: () => void): void {
   const dialog = createDialogElement();
@@ -9,6 +9,10 @@ export function openExitDialog(onConfirm: () => void): void {
   dialog.showModal();
 }
 
+/**
+ * Creates the dialog with its question and both buttons.
+ * @returns The dialog element (not yet added to the page)
+ */
 function createDialogElement(): HTMLDialogElement {
   const dialog = document.createElement('dialog');
   dialog.className = 'exit-dialog';
@@ -24,6 +28,11 @@ function createDialogElement(): HTMLDialogElement {
   return dialog;
 }
 
+/**
+ * Removes the dialog and calls `onConfirm` if "Exit game" was chosen.
+ * @param dialog - The closed dialog
+ * @param onConfirm - Called when the player chose to exit
+ */
 function handleClose(dialog: HTMLDialogElement, onConfirm: () => void): void {
   const shouldExit = dialog.returnValue === 'exit';
   dialog.remove();
