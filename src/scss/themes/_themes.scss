@@ -1,7 +1,7 @@
 // Theme-Farben als CSS Custom Properties.
 // Nutzung: <body data-theme="code-vibes"> usw.
-// Kartenbilder von code-vibes, gaming und da-projects sind komplette Karten,
-// foods-Bilder nur Motive (deshalb --card-image-padding).
+// Kartenbilder sind komplette aufgedeckte Karten. --card-image-padding ist
+// nur für Themes gedacht, deren Bilder reine Motive sind.
 // Quelle: "Theme Visual" der Settings-Seiten in Figma. Vor dem Bau des
 // Spielfelds mit den Game-Frames (z. B. "Code vibes theme_16") abgleichen.
 
@@ -74,11 +74,12 @@
   --exit-border: #f3832d;
   --exit-text: #f3832d;
   --exit-font: 'Delius Unicase', sans-serif;
-  --card-back: #f3832d;
-  --card-front: #f7e6d5;
+  --card-back: url('../assets/img/cards/foods/foods-back.svg') center / cover no-repeat;
+  --card-back-logo-display: none;
+  --card-front: #f4ece4;
   --player-blue: #097fc5;
   --player-orange: #ea6900;
   --card-radius: 0;
   --card-aspect: 1 / 1;
-  --card-image-padding: 14%;
+  --card-image-padding: 0;
 }
