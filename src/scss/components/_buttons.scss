@@ -20,9 +20,15 @@
   }
 }
 
+// Controller-Icon dreht sich beim Hovern um 45° nach links
 .button-primary__icon {
   width: 44px;
   height: 32px;
+  transition: transform $transition-hover;
+
+  .button-primary:hover & {
+    transform: rotate($rotate-icon-hover);
+  }
 }
 
 .button-primary__arrow {
