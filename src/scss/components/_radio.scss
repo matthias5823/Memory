@@ -58,6 +58,7 @@
 .radio__label {
   display: inline-flex;
   flex-direction: column;
+  line-height: $line-height-radio;
 
   &::after {
     content: attr(data-text);

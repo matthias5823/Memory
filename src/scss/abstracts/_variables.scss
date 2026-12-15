@@ -21,6 +21,11 @@ $fs-button-primary: 40px; // "Play"
 $fs-h2: 24px; // "Game themes", "Choose player"
 $fs-body: 20px; // Radio-Labels, kleine Buttons
 
+// Zeilenhöhen (fest, weil Almarai Regular und Bold unterschiedlich hohe
+// Zeilen erzeugen: 22px bzw. 31px bei 20px Schrift)
+$line-height-radio: 24px;
+$theme-preview-header-height: 42px; // fest, weil jede Theme-Schrift anders hoch ist
+
 // Abstände
 $space-xs: 8px;
 $space-s: 12px;
