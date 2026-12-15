@@ -1,0 +1,48 @@
+@use '../abstracts' as *;
+
+// Highscore-Tabelle einer Spielfeldgröße (Settings und Game Over)
+.highscore {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $fs-highscore;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.highscore__caption {
+  margin-bottom: $space-xs;
+  font-family: $font-headline;
+  font-size: $fs-body;
+  font-weight: $font-weight-bold;
+  text-align: left;
+}
+
+.highscore__cell {
+  padding: $space-xs $space-s;
+  border-bottom: 1px solid $color-light-grey;
+  white-space: nowrap;
+
+  thead & {
+    font-weight: $font-weight-bold;
+    border-bottom: $border-width solid currentColor;
+  }
+}
+
+// Lange Namen werden mit "…" gekürzt
+.highscore__cell--name {
+  max-width: 10em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.highscore__cell--empty {
+  text-align: center;
+  opacity: 0.6;
+}
+
+// Eintrag aus dem gerade beendeten Spiel
+.highscore__row--highlighted {
+  font-weight: $font-weight-bold;
+  color: $color-primary-dark;
+  background-color: $color-secondary-yellow;
+}

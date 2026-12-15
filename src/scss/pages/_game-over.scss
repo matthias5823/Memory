@@ -63,3 +63,8 @@
     transform: translateY(-16px);
   }
 }
+
+.game-over__highscore {
+  width: $highscore-max-width;
+  max-width: 100%;
+}

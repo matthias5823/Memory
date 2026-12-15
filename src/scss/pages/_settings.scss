@@ -131,3 +131,52 @@
     transform: rotate(8deg);
   }
 }
+
+// Optionales Namensfeld unter "Choose player". Versteckt bleibt es
+// unsichtbar, nimmt aber Platz ein, damit beim Einblenden nichts verrutscht.
+.settings__name {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  padding-left: $radio-indent;
+
+  &[hidden] {
+    display: flex;
+    visibility: hidden;
+  }
+}
+
+.settings__name-label {
+  font-size: $fs-highscore;
+}
+
+.settings__name-input {
+  width: $name-input-width;
+  max-width: 100%;
+  padding: $space-xs $space-s;
+  border: $border-width solid $color-primary-dark;
+  font: inherit;
+
+  &:focus-visible {
+    outline: $border-width solid $color-secondary-yellow;
+    outline-offset: $border-width;
+  }
+}
+
+// Übersicht aller Highscores
+.settings__highscores {
+  margin-top: $space-xxl;
+}
+
+.settings__highscores-title {
+  margin-bottom: $space-l;
+  font-family: $font-headline;
+  font-size: $fs-h2;
+  font-weight: $font-weight-bold;
+}
+
+.settings__highscore-tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($highscore-column-min-width, 1fr));
+  gap: $space-xl;
+}

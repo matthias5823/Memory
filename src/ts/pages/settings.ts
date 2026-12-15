@@ -3,13 +3,16 @@ import pawnIcon from '../../assets/icons/chess-pawn.svg';
 import headlineLine from '../../assets/icons/headline-line.svg';
 import paletteIcon from '../../assets/icons/palette.svg';
 import playIcon from '../../assets/icons/play.svg';
+import { renderHighscoreTable } from '../components/highscore-table';
 import { renderRadioGroup, type RadioOption } from '../components/radio-group';
 import { renderThemePreview } from '../components/theme-preview';
-import { PLAYER_LABELS } from '../config';
+import { BOARD_SIZES, PLAYER_LABELS, PLAYER_NAME_MAX_LENGTH } from '../config';
+import { loadHighscores } from '../game/highscore';
 import { THEME_LABELS, THEME_NAMES } from '../game/themes';
 import { navigateTo } from '../router';
 import { appState, isSettingsComplete } from '../state';
 import type { BoardSize, Player, SettingsDraft, ThemeName } from '../types';
+import { escapeHtml } from '../utils/escape-html';
 
 /** Theme shown in the preview while no theme is chosen. */
 const DEFAULT_PREVIEW_THEME: ThemeName = 'code-vibes';
@@ -24,7 +27,7 @@ const PLAYER_OPTIONS: RadioOption[] = [
 ];
 
 /** Options of the "Board size" group. */
-const BOARD_SIZE_OPTIONS: RadioOption[] = [16, 24, 36].map((size) => ({ value: String(size), label: `${size} cards` }));
+const BOARD_SIZE_OPTIONS: RadioOption[] = BOARD_SIZES.map((size) => ({ value: String(size), label: `${size} cards` }));
 
 /**
  * Renders the settings page (user stories 2 and 3).
@@ -34,6 +37,7 @@ export function renderSettingsPage(container: HTMLElement): void {
   container.innerHTML = getSettingsTemplate(appState.draft);
   const form = container.querySelector<HTMLFormElement>('.settings__form');
   form?.addEventListener('change', () => handleSettingsChange(form));
+  form?.addEventListener('input', () => handleSettingsChange(form));
   form?.addEventListener('submit', handleStart);
   if (form) {
     bindThemeHoverPreview(form);
@@ -78,6 +82,7 @@ function getSettingsTemplate(draft: SettingsDraft): string {
         <div class="settings__options">
           ${renderRadioGroup({ name: 'theme', title: 'Game themes', iconUrl: paletteIcon, options: THEME_OPTIONS, selectedValue: draft.theme })}
           ${renderRadioGroup({ name: 'player', title: 'Choose player', iconUrl: pawnIcon, options: PLAYER_OPTIONS, selectedValue: draft.player })}
+          ${getNameFieldTemplate(draft.playerName)}
           ${renderRadioGroup({ name: 'boardSize', title: 'Board size', iconUrl: boardSizeIcon, options: BOARD_SIZE_OPTIONS, selectedValue: draft.boardSize ? String(draft.boardSize) : null })}
         </div>
         <div class="settings__side">
@@ -85,6 +90,7 @@ function getSettingsTemplate(draft: SettingsDraft): string {
           ${getSummaryTemplate()}
         </div>
       </form>
+      ${getHighscoreOverviewTemplate()}
     </section>
   `;
 }
@@ -130,6 +136,7 @@ function readDraftFromForm(form: HTMLFormElement): SettingsDraft {
     theme: (formData.get('theme') as ThemeName | null) ?? null,
     player: (formData.get('player') as Player | null) ?? null,
     boardSize: boardSize ? (Number(boardSize) as BoardSize) : null,
+    playerName: String(formData.get('playerName') ?? '').trim(),
   };
 }
 
@@ -139,6 +146,7 @@ function readDraftFromForm(form: HTMLFormElement): SettingsDraft {
  */
 function updateSettingsView(draft: SettingsDraft): void {
   showChosenTheme();
+  updateNameField(draft.player);
   updateSummary(draft);
   updateStartButton(isSettingsComplete(draft));
 }
@@ -161,7 +169,7 @@ function updatePreview(theme: ThemeName): void {
  */
 function updateSummary(draft: SettingsDraft): void {
   setSummaryText('theme', draft.theme ? THEME_LABELS[draft.theme] : 'Game theme');
-  setSummaryText('player', draft.player ? PLAYER_LABELS[draft.player] : 'Player');
+  setSummaryText('player', getPlayerSummary(draft));
   setSummaryText('boardSize', draft.boardSize ? `${draft.boardSize} cards` : 'Board size');
 }
 
@@ -197,4 +205,57 @@ function handleStart(event: SubmitEvent): void {
   if (isSettingsComplete(appState.draft)) {
     navigateTo('game');
   }
+}
+
+/**
+ * Builds the optional name field shown below "Choose player".
+ * @param playerName - Name entered so far
+ * @returns HTML of the name field (hidden until a player is chosen)
+ */
+function getNameFieldTemplate(playerName: string): string {
+  return `
+    <label class="settings__name" hidden>
+      <span class="settings__name-label">Your name (optional)</span>
+      <input class="settings__name-input" type="text" name="playerName" value="${escapeHtml(playerName)}"
+        maxlength="${PLAYER_NAME_MAX_LENGTH}" autocomplete="nickname" />
+    </label>
+  `;
+}
+
+/**
+ * Builds the overview of the highscores of all board sizes.
+ * @returns HTML of the overview
+ */
+function getHighscoreOverviewTemplate(): string {
+  const highscores = loadHighscores();
+  const tables = BOARD_SIZES.map((boardSize) => renderHighscoreTable(boardSize, highscores[boardSize])).join('');
+  return `
+    <section class="settings__highscores">
+      <h2 class="settings__highscores-title">Highscores</h2>
+      <div class="settings__highscore-tables">${tables}</div>
+    </section>
+  `;
+}
+
+/**
+ * Shows the name field once a player color is chosen.
+ * @param player - Chosen player, or `null` if none is chosen yet
+ */
+function updateNameField(player: Player | null): void {
+  const nameField = document.querySelector<HTMLElement>('.settings__name');
+  if (nameField) {
+    nameField.hidden = player === null;
+  }
+}
+
+/**
+ * Builds the text for the player entry in the summary bar.
+ * @param draft - Current selection
+ * @returns The entered name, the chosen color, or a placeholder
+ */
+function getPlayerSummary(draft: SettingsDraft): string {
+  if (!draft.player) {
+    return 'Player';
+  }
+  return draft.playerName || PLAYER_LABELS[draft.player];
 }

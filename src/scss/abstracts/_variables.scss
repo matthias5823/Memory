@@ -26,6 +26,14 @@ $fs-body: 20px; // Radio-Labels, kleine Buttons
 $line-height-radio: 24px;
 $theme-preview-header-height: 42px; // fest, weil jede Theme-Schrift anders hoch ist
 
+// Highscore und Namensfeld
+$radio-indent: 44px; // Einrückung der Optionen unter der Gruppen-Überschrift
+$fs-highscore: 16px;
+$name-input-width: 260px;
+$highscore-column-min-width: 300px;
+$highscore-max-width: 600px;
+$border-width: 2px;
+
 // Abstände
 $space-xs: 8px;
 $space-s: 12px;
