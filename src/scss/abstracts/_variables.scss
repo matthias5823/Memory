@@ -46,8 +46,27 @@ $space-xxl: 54px;
 $bp-mobile: 600px;
 $bp-tablet: 1024px;
 $bp-desktop: 1440px;
+$bp-short: 500px; // Höhe: Handy im Querformat
 
 // Animation
 $transition-flip: 0.5s ease;
 $transition-hover: 0.2s ease;
 $rotate-icon-hover: -45deg; // Controller-Icon im Play-Button (Figma-Hover)
+
+// Spielfeld
+$card-max-size: 120px; // Karten werden nie größer
+$board-offset: 220px; // Höhe, die Header und Abstände über dem Spielfeld brauchen
+$board-offset-mobile: 150px; // dasselbe für den kompakten Header auf dem Handy
+
+// Handy (bis $bp-mobile)
+$fs-mobile-header: 16px; // Punktestand, aktueller Spieler, Exit-Button
+$fs-mobile-label: 24px; // Game Over: "Final score", "The winner is"
+$fs-mobile-score: 32px; // Game Over: Endstand
+$fs-mobile-highscore: 14px;
+$mobile-icon-size: 20px;
+$mobile-illustration-width: 120px;
+$mobile-illustration-height: 150px;
+
+// Handy im Querformat: Header links neben dem Spielfeld
+$landscape-header-width: 190px;
+$board-offset-landscape: 2 * $space-s; // nur Innenabstand oben und unten

@@ -8,6 +8,7 @@ body[data-theme] {
 }
 
 .game {
+  --page-padding-x: #{$space-l};
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -15,7 +16,14 @@ body[data-theme] {
   max-width: 1217px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 41px $space-l;
+  padding: 41px var(--page-padding-x);
+
+  @include compact {
+    --page-padding-x: #{$space-s};
+    gap: $space-m;
+    padding-top: $space-m;
+    padding-bottom: $space-m;
+  }
 }
 
 .game__header {
@@ -25,6 +33,11 @@ body[data-theme] {
   justify-content: space-between;
   gap: $space-m;
   width: 100%;
+
+  // Handy: Punktestand über die ganze Breite, darunter Spieler und Exit
+  @include compact {
+    gap: $space-xs;
+  }
 }
 
 .game__score {
@@ -35,6 +48,13 @@ body[data-theme] {
   font-size: $fs-h2;
   font-weight: $font-weight-bold;
   background: var(--score-bg, var(--header-bg));
+
+  @include compact {
+    justify-content: center;
+    width: 100%;
+    padding: $space-xs $space-m;
+    font-size: $fs-mobile-header;
+  }
 }
 
 .score {
@@ -58,17 +78,80 @@ body[data-theme] {
     width: 29px;
     height: 29px;
   }
+
+  @include compact {
+    font-size: $fs-mobile-header;
+
+    .pawn {
+      width: $mobile-icon-size;
+      height: $mobile-icon-size;
+    }
+  }
 }
 
-// Spielfeld: Kartengröße passt sich an Fensterbreite und -höhe an
+// Spielfeld: Kartengröße passt sich an Fensterbreite und -höhe an.
+// --columns/--rows setzt das Spiel, --card-height-ratio (Höhe / Breite der
+// Karte) kommt aus dem Theme.
 .board {
+  --grid-columns: var(--columns);
+  --grid-rows: var(--rows);
   --gap: #{$space-m};
+  --board-offset: #{$board-offset};
+  --viewport-height: 100vh;
   --card-size: min(
-    120px,
-    (100vw - 2 * #{$space-l} - (var(--columns) - 1) * var(--gap)) / var(--columns),
-    (100vh - 220px - (var(--rows) - 1) * var(--gap)) / var(--rows)
+    #{$card-max-size},
+    (100vw - 2 * var(--page-padding-x) - var(--board-side-space, 0px) - (var(--grid-columns) - 1) * var(--gap)) / var(--grid-columns),
+    (var(--viewport-height) - var(--board-offset) - (var(--grid-rows) - 1) * var(--gap)) / var(--grid-rows) /
+      var(--card-height-ratio, 1)
   );
   display: grid;
-  grid-template-columns: repeat(var(--columns), var(--card-size));
+  grid-template-columns: repeat(var(--grid-columns), var(--card-size));
   gap: var(--gap);
+
+  // Handy: sichtbare Höhe ohne Adressleiste des Browsers
+  @supports (height: 100dvh) {
+    --viewport-height: 100dvh;
+  }
+
+  @include compact {
+    --gap: #{$space-xs};
+    --board-offset: #{$board-offset-mobile};
+    // im freien Platz unter dem Header vertikal zentrieren
+    margin-block: auto;
+
+    // Hochformat: 6 x 4 wird zu 4 x 6, damit die Karten größer werden
+    @media (orientation: portrait) {
+      --grid-columns: var(--rows);
+      --grid-rows: var(--columns);
+    }
+  }
+}
+
+// Handy im Querformat: Header als schmale Spalte links, Spielfeld daneben
+@include landscape-short {
+  .game {
+    flex-direction: row;
+    align-items: center;
+    max-width: none;
+    padding: $space-s var(--page-padding-x);
+  }
+
+  .game__header {
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: stretch;
+    width: $landscape-header-width;
+  }
+
+  .game__score {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-xs;
+  }
+
+  .board {
+    --board-offset: #{$board-offset-landscape};
+    --board-side-space: #{$landscape-header-width + $space-m};
+    margin: auto;
+  }
 }

@@ -79,6 +79,12 @@
   background: var(--exit-bg);
   transition: filter 0.2s ease;
 
+  @include compact {
+    gap: $space-xs;
+    padding: $space-xs $space-m;
+    font-size: $fs-mobile-header;
+  }
+
   &:hover {
     filter: brightness(1.2);
   }
@@ -89,6 +95,11 @@
   height: 30px;
   @include icon-mask;
   mask-image: url('../assets/icons/exit.svg');
+
+  @include compact {
+    width: $mobile-icon-size;
+    height: $mobile-icon-size;
+  }
 }
 
 // Button in Pop-ups und auf der Ergebnis-Seite

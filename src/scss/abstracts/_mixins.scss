@@ -31,3 +31,18 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/// Kompakte Darstellung: schmale Handys im Hochformat oder
+/// niedrige Fenster im Querformat.
+@mixin compact {
+  @media (max-width: $bp-mobile), (max-height: $bp-short) and (orientation: landscape) {
+    @content;
+  }
+}
+
+/// Handy im Querformat (niedriges, breites Fenster).
+@mixin landscape-short {
+  @media (max-height: $bp-short) and (orientation: landscape) {
+    @content;
+  }
+}

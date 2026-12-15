@@ -5,6 +5,10 @@
   width: 100%;
   border-collapse: collapse;
   font-size: $fs-highscore;
+
+  @include respond($bp-mobile) {
+    font-size: $fs-mobile-highscore;
+  }
   font-variant-numeric: tabular-nums;
   text-align: left;
 }
@@ -21,6 +25,10 @@
   padding: $space-xs $space-s;
   border-bottom: 1px solid $color-light-grey;
   white-space: nowrap;
+
+  @include respond($bp-mobile) {
+    padding: $space-xs;
+  }
 
   thead & {
     font-weight: $font-weight-bold;

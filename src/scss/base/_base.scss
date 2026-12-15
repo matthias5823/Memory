@@ -7,3 +7,9 @@ body {
   color: $color-primary-dark;
   background-color: $color-white;
 }
+
+// Kein Doppeltipp-Zoom auf Buttons, Tippen reagiert sofort
+button,
+label {
+  touch-action: manipulation;
+}

@@ -5,6 +5,10 @@
   min-height: 100vh;
   margin: 0 auto;
   padding: $space-xxl $space-l;
+
+  @include respond($bp-mobile) {
+    padding: $space-xl $space-m;
+  }
 }
 
 .settings__headline {
@@ -45,6 +49,11 @@
   flex-direction: column;
   align-items: flex-end;
   gap: $space-xxl;
+
+  // Untereinander: Vorschau und Leiste nutzen die ganze Breite
+  @include respond($bp-tablet) {
+    align-items: stretch;
+  }
 }
 
 .settings__summary {
@@ -53,6 +62,20 @@
   gap: $space-m;
   padding: 14px $space-l;
   background-color: $color-light-grey;
+
+  // Handy: Auswahl in einer Zeile, Start-Button darunter über die ganze Breite
+  @include respond($bp-mobile) {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-xs $space-s;
+    padding: $space-s;
+    font-size: $fs-mobile-header;
+
+    .button-small {
+      flex-basis: 100%;
+      justify-content: center;
+    }
+  }
 }
 
 .settings__summary-divider {
@@ -179,4 +202,36 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax($highscore-column-min-width, 1fr));
   gap: $space-xl;
+}
+
+// Schmale Fenster: Vorschau wächst mit der Breite, Karten und ihre
+// Positionen sind relativ zur Fläche (Werte entsprechen dem Desktop-Layout)
+@include respond($bp-tablet) {
+  .theme-preview {
+    width: 100%;
+    height: auto;
+    gap: $space-xl;
+  }
+
+  .theme-preview__header {
+    padding: 0 $space-s;
+  }
+
+  .theme-preview__cards {
+    height: auto;
+    aspect-ratio: 2 / 1;
+  }
+
+  .theme-preview__card {
+    width: 37%;
+
+    &.card__face--back {
+      left: 9%;
+    }
+
+    &.card__face--front {
+      left: 44%;
+      top: 14%;
+    }
+  }
 }

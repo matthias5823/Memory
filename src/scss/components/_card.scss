@@ -8,6 +8,7 @@
   border: none;
   background: none;
   perspective: 800px;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .card__inner {
@@ -28,7 +29,7 @@
   inset: 0;
   @include flex-center;
   overflow: hidden;
-  border-radius: var(--card-radius);
+  border-radius: var(--card-face-radius, var(--card-radius));
   box-shadow: 4px 4px 3px rgba(0, 0, 0, 0.2);
   backface-visibility: hidden;
 }
@@ -69,8 +70,11 @@
   color: var(--accent);
 }
 
-.card:hover:not(.card--flipped) .card__inner {
-  transform: scale(1.04);
+// Nur mit Maus: auf Touch-Geräten würde der Hover nach dem Tippen hängen bleiben
+@media (hover: hover) {
+  .card:hover:not(.card--flipped) .card__inner {
+    transform: scale(1.04);
+  }
 }
 
 .card--matched {

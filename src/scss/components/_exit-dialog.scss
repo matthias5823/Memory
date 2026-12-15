@@ -3,6 +3,11 @@
 .exit-dialog {
   margin: auto;
   padding: $space-xxl;
+
+  @include respond($bp-mobile) {
+    max-width: calc(100% - 2 * $space-m);
+    padding: $space-xl $space-l;
+  }
   border: none;
   border-radius: var(--card-radius);
   font-family: var(--game-font);
@@ -24,16 +29,22 @@
 .exit-dialog__question {
   font-size: $fs-h2;
   font-weight: $font-weight-bold;
+
+  @include respond($bp-mobile) {
+    font-size: $fs-body;
+  }
 }
 
 .exit-dialog__actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: $space-m;
 }
 
 .exit-dialog__button {
   padding: $space-s $space-xl;
+  white-space: nowrap;
   border: 2px solid var(--accent);
   border-radius: var(--card-radius);
   font-family: var(--exit-font, var(--game-font));
