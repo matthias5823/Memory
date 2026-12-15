@@ -55,8 +55,11 @@
   --exit-bg: #bfe5f2;
   --exit-border: transparent;
   --exit-text: #1e7594;
-  --card-back: #1e7594;
-  --card-front: #f0f4f5;
+  // Farbe darunter füllt die Ecken, weil das Bild runder ist (rx 13 bei 120 px)
+  --card-back: url('../assets/img/cards/da-projects/da-projects-back.svg') center / cover no-repeat,
+    #1e7594;
+  --card-back-logo-display: none;
+  --card-front: #eaf2f4;
   --player-blue: #097fc5;
   --player-orange: #ea6900;
   --card-radius: 12px;
